@@ -33,9 +33,10 @@
   --color-paper-warm: #ebe6db;
   --color-paper-deep: #e1dccd;
   --color-ink: #000000;
-  --color-ink-soft: #3d3d38;
-  --color-ink-faint: #8a8a80;
-  --color-ink-ghost: #b8b8ae;
+  --color-ink-soft: #33332d;
+  --color-ink-faint: #4d4d45;
+  /* ghost 也是正文级信息（日期/字数/摘要），需在白色和浅色列表底上都达到 4.5:1 */
+  --color-ink-ghost: #64645b;
   --color-bamboo: #2d5a3d;
   --color-bamboo-light: #3a7a52;
   --color-bamboo-mist: #e8f0eb;
@@ -66,9 +67,9 @@
   --color-paper-warm: #2c2a27;
   --color-paper-deep: #3c3935;
   --color-ink: #ffffff;
-  --color-ink-soft: #b5b1a8;
-  --color-ink-faint: #928f87;
-  --color-ink-ghost: #706d67;
+  --color-ink-soft: #cfcbc2;
+  --color-ink-faint: #a9a69c;
+  --color-ink-ghost: #8d8a81;
   --color-bamboo: #4faa70;
   --color-bamboo-light: #5fc085;
   --color-bamboo-mist: #1c2e22;
@@ -272,6 +273,41 @@ select,
 textarea::placeholder,
 input::placeholder {
   color: var(--color-ink-ghost);
+}
+
+/* 选区与光标跟随主题强调色 */
+::selection {
+  background: color-mix(in srgb, var(--color-bamboo) 24%, transparent);
+  color: inherit;
+}
+textarea,
+input,
+select,
+[contenteditable="true"] {
+  caret-color: var(--color-bamboo);
+}
+
+/* 键盘操作时的焦点环（鼠标点击不显示） */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-bamboo) 55%, transparent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .markdown-selectable,

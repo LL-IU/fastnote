@@ -1776,8 +1776,8 @@ export function MainWindow({
       <div className="relative noise-bg bg-cloud overflow-hidden flex flex-col flex-1">
         <BackgroundLayer config={settingsConfig} />
         <div
-          className={`relative z-10 flex items-center justify-between h-11 bg-paper border-b border-paper-deep/30 shrink-0 select-none cursor-default ${
-            isMacOS ? "pl-20 pr-5" : "pl-5 pr-0"
+          className={`relative z-10 flex items-center justify-between h-10 bg-paper border-b border-paper-deep/30 shrink-0 select-none cursor-default ${
+            isMacOS ? "pl-20 pr-4" : "pl-4 pr-0"
           }`}
           onMouseDown={handleTitleBarMouseDown}
         >
@@ -1797,7 +1797,7 @@ export function MainWindow({
           <div className="flex items-center">
             <button
               onClick={() => void handleOpenNotepad()}
-              className="w-10 h-11 flex items-center justify-center text-ink-ghost hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer"
+              className="w-9 h-10 flex items-center justify-center text-ink-ghost hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer"
               title={t("main.window.quickNotepad", { defaultValue: "快捷便签" })}
             >
               <svg
@@ -1816,7 +1816,7 @@ export function MainWindow({
             </button>
             <button
               onClick={() => void handleOpenSettings()}
-              className="w-10 h-11 flex items-center justify-center text-ink-ghost hover:text-ink-faint hover:bg-paper-warm transition-all cursor-pointer"
+              className="w-9 h-10 flex items-center justify-center text-ink-ghost hover:text-ink-faint hover:bg-paper-warm transition-all cursor-pointer"
               title={t("main.window.settings", { defaultValue: "设置" })}
             >
               <svg
@@ -1835,7 +1835,7 @@ export function MainWindow({
             </button>
             <button
               onClick={handleOpenAbout}
-              className="w-10 h-11 flex items-center justify-center text-ink-ghost hover:text-ink-faint hover:bg-paper-warm transition-all cursor-pointer"
+              className="w-9 h-10 flex items-center justify-center text-ink-ghost hover:text-ink-faint hover:bg-paper-warm transition-all cursor-pointer"
               title={aboutButtonTitle}
               aria-label={aboutButtonTitle}
             >
@@ -1858,7 +1858,7 @@ export function MainWindow({
 
             <button
               onClick={handleWebdavSync}
-              className="w-10 h-11 flex items-center justify-center text-ink-ghost hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer"
+              className="w-9 h-10 flex items-center justify-center text-ink-ghost hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer"
               title={t("main.window.sync", { defaultValue: "WebDAV 同步" })}
             >
               <svg
@@ -1884,7 +1884,7 @@ export function MainWindow({
 
                 <button
                   onClick={handleMinimize}
-                  className="w-11 h-11 flex items-center justify-center text-ink-ghost hover:text-ink-soft hover:bg-paper-warm transition-all cursor-pointer"
+                  className="w-10 h-10 flex items-center justify-center text-ink-ghost hover:text-ink-soft hover:bg-paper-warm transition-all cursor-pointer"
                   title={t("main.window.minimize", { defaultValue: "最小化" })}
                 >
                   <svg width="12" height="12" viewBox="0 0 12 12">
@@ -1893,7 +1893,7 @@ export function MainWindow({
                 </button>
                 <button
                   onClick={handleMaximize}
-                  className="w-11 h-11 flex items-center justify-center text-ink-ghost hover:text-ink-soft hover:bg-paper-warm transition-all cursor-pointer"
+                  className="w-10 h-10 flex items-center justify-center text-ink-ghost hover:text-ink-soft hover:bg-paper-warm transition-all cursor-pointer"
                   title={
                     isMaximized
                       ? t("main.window.restore", { defaultValue: "还原" })
@@ -1927,7 +1927,7 @@ export function MainWindow({
                 </button>
                 <button
                   onClick={handleClose}
-                  className="w-11 h-11 flex items-center justify-center text-ink-ghost hover:text-red-500 hover:bg-danger-bg transition-all cursor-pointer"
+                  className="w-10 h-10 flex items-center justify-center text-ink-ghost hover:text-red-500 hover:bg-danger-bg transition-all cursor-pointer"
                   title={t("main.window.close", { defaultValue: "关闭" })}
                 >
                   <svg
@@ -1953,8 +1953,8 @@ export function MainWindow({
             style={{ width: sidebarCollapsed ? 0 : sidebarWidth }}
           >
             <div className="flex flex-col h-full" style={{ width: `${sidebarWidth}px` }}>
-              <div className="px-3 pt-3 pb-2 shrink-0">
-                <div className="flex items-center gap-2 px-2.5 h-8 rounded-lg bg-paper-warm/80 border border-paper-deep/40 focus-within:border-bamboo/30 focus-within:bg-cloud transition-all">
+              <div className="px-3 pt-2 pb-1.5 shrink-0">
+                <div className="flex items-center gap-2 px-2.5 h-8 rounded-lg bg-paper-warm/80 border border-paper-deep/40 focus-within:border-bamboo/40 focus-within:bg-cloud transition-all">
                   <svg
                     width="13"
                     height="13"
@@ -1973,7 +1973,7 @@ export function MainWindow({
                     value={searchQuery}
                     onChange={(event) => setSearchQuery(event.target.value)}
                     placeholder={t("main.sidebar.searchPlaceholder", { defaultValue: "搜索笔记…" })}
-                    className="flex-1 text-[12px] font-body text-ink placeholder:text-ink-ghost/60 bg-transparent"
+                    className="flex-1 text-[13px] font-body text-ink placeholder:text-ink-ghost bg-transparent"
                   />
                   {searchQuery && (
                     <button
@@ -1997,10 +1997,10 @@ export function MainWindow({
                 </div>
               </div>
 
-              <div className="px-3 pb-2 shrink-0 space-y-1">
+              <div className="px-3 pb-1.5 shrink-0 space-y-0.5">
                 <button
                   onClick={handleNewNote}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-body text-bamboo hover:bg-bamboo-mist/60 transition-all cursor-pointer group"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] font-body font-medium text-bamboo hover:bg-bamboo-mist/60 transition-all cursor-pointer group"
                 >
                   <svg
                     width="13"
@@ -2018,7 +2018,7 @@ export function MainWindow({
                 </button>
                 <button
                   onClick={() => void handleImportNote()}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] font-body text-ink-faint hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer group"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[13px] font-body text-ink-faint hover:text-bamboo hover:bg-bamboo-mist/50 transition-all cursor-pointer group"
                 >
                   <svg
                     width="13"
@@ -2038,8 +2038,8 @@ export function MainWindow({
                 </button>
               </div>
 
-              <div className="flex items-center justify-between px-5 pb-1.5 shrink-0">
-                <span className="text-[10px] text-ink-ghost font-mono tracking-wider uppercase">
+              <div className="flex items-center justify-between px-4 pb-1 shrink-0">
+                <span className="text-[11px] text-ink-faint font-mono tracking-wider uppercase">
                   {t("common.noteCount", {
                     count: filteredNotes.length,
                     defaultValue: "{{count}} 篇笔记",
@@ -2225,7 +2225,7 @@ export function MainWindow({
                                 onContextMenu={(event) => handleOpenNoteMenu(event, note.id)}
                                 onMouseEnter={() => setHoveredId(note.id)}
                                 onMouseLeave={() => setHoveredId(null)}
-                                className={`w-full text-left rounded-xl px-3 py-2.5 transition-all duration-[600ms] cursor-pointer group relative ${
+                                className={`w-full text-left rounded-xl px-3 py-2 transition-colors duration-200 cursor-pointer group relative ${
                                   isSelected
                                     ? "bg-bamboo-mist/70"
                                     : isHovered
@@ -2234,32 +2234,32 @@ export function MainWindow({
                                 }`}
                               >
                                 <div
-                                  className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full bg-bamboo/60 transition-all duration-[600ms] ${
+                                  className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full bg-bamboo/60 transition-all duration-200 ${
                                     isSelected ? "h-5 opacity-100" : "h-0 opacity-0"
                                   }`}
                                 />
                                 <div className="flex items-baseline justify-between mb-0.5">
                                   <span
-                                    className={`text-[13px] font-display font-medium truncate pr-2 transition-colors ${
+                                    className={`text-[14px] font-display font-medium truncate pr-2 transition-colors ${
                                       isSelected ? "text-bamboo" : "text-ink-soft"
                                     }`}
                                   >
                                     {getDisplayTitle(note, t)}
                                   </span>
-                                  <span className="text-[10px] text-ink-ghost font-mono tabular-nums shrink-0">
+                                  <span className="text-[11px] text-ink-ghost font-mono tabular-nums shrink-0">
                                     {formatShortDate(note.updatedAt)}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-ink-ghost leading-relaxed line-clamp-2 group-hover:text-ink-faint transition-colors">
+                                <p className="text-[12px] text-ink-ghost leading-[1.7] line-clamp-2 group-hover:text-ink-faint transition-colors">
                                   {note.preview ||
                                     t("common.blankNote", { defaultValue: "空白笔记" })}
                                 </p>
-                                <div className="flex items-center gap-2 mt-1">
-                                  <span className="text-[10px] text-ink-ghost/60 font-mono tabular-nums">
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                                     {formatTime(note.updatedAt)}
                                   </span>
-                                  <span className="text-[10px] text-ink-ghost/40">·</span>
-                                  <span className="text-[10px] text-ink-ghost/60 font-mono tabular-nums">
+                                  <span className="text-[11px] text-ink-ghost/50">·</span>
+                                  <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                                     {t("common.wordCount", {
                                       count: note.wordCount,
                                       defaultValue: "{{count}} 字",
@@ -2402,7 +2402,7 @@ export function MainWindow({
                                     onContextMenu={(event) => handleOpenNoteMenu(event, note.id)}
                                     onMouseEnter={() => setHoveredId(note.id)}
                                     onMouseLeave={() => setHoveredId(null)}
-                                    className={`w-full text-left rounded-lg mx-1 px-2.5 py-2 transition-all duration-[600ms] cursor-pointer group relative ${
+                                    className={`w-full text-left rounded-lg mx-1 px-2.5 py-2 transition-colors duration-200 cursor-pointer group relative ${
                                       isSelected
                                         ? "bg-bamboo-mist/70"
                                         : isHovered
@@ -2412,35 +2412,35 @@ export function MainWindow({
                                     style={{ width: "calc(100% - 8px)" }}
                                   >
                                     <div
-                                      className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full bg-bamboo/60 transition-all duration-[600ms] ${
+                                      className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] rounded-r-full bg-bamboo/60 transition-all duration-200 ${
                                         isSelected ? "h-5 opacity-100" : "h-0 opacity-0"
                                       }`}
                                     />
 
                                     <div className="flex items-baseline justify-between mb-0.5">
                                       <span
-                                        className={`text-[13px] font-display font-medium truncate pr-2 transition-colors ${
+                                        className={`text-[14px] font-display font-medium truncate pr-2 transition-colors ${
                                           isSelected ? "text-bamboo" : "text-ink-soft"
                                         }`}
                                       >
                                         {getDisplayTitle(note, t)}
                                       </span>
-                                      <span className="text-[10px] text-ink-ghost font-mono tabular-nums shrink-0">
+                                      <span className="text-[11px] text-ink-ghost font-mono tabular-nums shrink-0">
                                         {formatShortDate(note.updatedAt)}
                                       </span>
                                     </div>
 
-                                    <p className="text-[11px] text-ink-ghost leading-relaxed line-clamp-2 group-hover:text-ink-faint transition-colors">
+                                    <p className="text-[12px] text-ink-ghost leading-[1.7] line-clamp-2 group-hover:text-ink-faint transition-colors">
                                       {note.preview ||
                                         t("common.blankNote", { defaultValue: "空白笔记" })}
                                     </p>
 
                                     <div className="flex items-center gap-2 mt-1">
-                                      <span className="text-[10px] text-ink-ghost/60 font-mono tabular-nums">
+                                      <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                                         {formatTime(note.updatedAt)}
                                       </span>
-                                      <span className="text-[10px] text-ink-ghost/40">·</span>
-                                      <span className="text-[10px] text-ink-ghost/60 font-mono tabular-nums">
+                                      <span className="text-[11px] text-ink-ghost/50">·</span>
+                                      <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                                         {t("common.wordCount", {
                                           count: note.wordCount,
                                           defaultValue: "{{count}} 字",
@@ -2484,7 +2484,7 @@ export function MainWindow({
           )}
 
           <div className="flex-1 flex flex-col min-w-0">
-            <div className="flex items-center justify-between px-4 h-10 border-b border-paper-deep/20 shrink-0 bg-paper/20">
+            <div className="flex items-center justify-between px-3 h-9 border-b border-paper-deep/20 shrink-0 bg-paper/20">
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -2667,7 +2667,7 @@ export function MainWindow({
 
             <div
               key={noteTransitionKey}
-              className="animate-note-enter px-6 pt-4 pb-2 shrink-0 border-b border-paper-deep/15"
+              className="animate-note-enter px-5 pt-3 pb-2 shrink-0 border-b border-paper-deep/15"
             >
               <input
                 type="text"
@@ -2686,8 +2686,8 @@ export function MainWindow({
                 disabled={!selectedId}
                 className="w-full text-[20px] font-display font-bold text-ink placeholder:text-ink-ghost/50 tracking-wide disabled:opacity-60"
               />
-              <div className="flex items-center gap-3 mt-1.5">
-                <span className="text-[10px] text-ink-ghost font-mono tabular-nums truncate max-w-[200px]">
+              <div className="flex items-center gap-2.5 mt-1">
+                <span className="text-[11px] text-ink-ghost font-mono tabular-nums truncate max-w-[200px]">
                   {selectedExternalFile
                     ? t("main.externalFile.label", {
                         path: selectedExternalFile.filePath,
@@ -2697,19 +2697,19 @@ export function MainWindow({
                       ? `${formatShortDate(selectedNote.updatedAt)} ${formatTime(selectedNote.updatedAt)}`
                       : "--"}
                 </span>
-                <span className="text-[10px] text-ink-ghost/40">·</span>
-                <span className="text-[10px] text-ink-ghost font-mono tabular-nums">
+                <span className="text-[11px] text-ink-ghost/50">·</span>
+                <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                   {t("common.wordCount", { count: charCount, defaultValue: "{{count}} 字" })}
                 </span>
-                <span className="text-[10px] text-ink-ghost/40">·</span>
+                <span className="text-[11px] text-ink-ghost/50">·</span>
                 <span
                   key={saveState}
-                  className={`text-[10px] font-mono tabular-nums animate-status-fade ${
+                  className={`text-[11px] font-mono tabular-nums animate-status-fade ${
                     saveState === "error"
                       ? "text-red-400"
                       : saveState === "dirty"
-                        ? "text-amber-500/70"
-                        : "text-bamboo/60"
+                        ? "text-amber-600"
+                        : "text-bamboo"
                   }`}
                 >
                   {saveStateLabel[saveState]}
@@ -2733,7 +2733,7 @@ export function MainWindow({
                       className="flex flex-col min-h-0 shrink-0"
                       style={{ width: viewMode === "split" ? `${splitRatio * 100}%` : "100%" }}
                     >
-                      <div className="flex items-center gap-0.5 px-4 pt-2 pb-1 shrink-0">
+                      <div className="flex items-center gap-1 px-4 pt-1.5 pb-0.5 shrink-0">
                         {toolbarButtons.map((button) => (
                           <button
                             key={button.label}
@@ -2750,14 +2750,14 @@ export function MainWindow({
                                 );
                               }
                             }}
-                            className={`w-6 h-6 flex items-center justify-center rounded text-[11px] text-ink-ghost hover:text-ink-faint hover:bg-paper-warm transition-all cursor-pointer ${button.style}`}
+                            className={`w-7 h-7 flex items-center justify-center rounded-lg text-[12px] text-ink-ghost hover:text-ink-soft hover:bg-paper-warm transition-colors cursor-pointer ${button.style}`}
                           >
                             {button.label}
                           </button>
                         ))}
                       </div>
 
-                      <div className="flex-1 overflow-hidden px-5 pb-4">
+                      <div className="flex-1 overflow-hidden px-5 pb-3">
                         <textarea
                           // key 按笔记重建：清掉上一个笔记的原生撤销栈，
                           // 避免 Ctrl+Z 跨笔记回退或恢复成「全选」状态
@@ -2773,7 +2773,7 @@ export function MainWindow({
                           onDrop={imageDropHandler}
                           onDragOver={imageDragOverHandler}
                           onScroll={handleEditorScroll}
-                          className="w-full h-full leading-[1.9] text-ink-soft font-body placeholder:text-ink-ghost/40"
+                          className="w-full h-full leading-[1.9] text-ink-soft font-body placeholder:text-ink-ghost/70"
                           style={{
                             fontSize: `${settingsConfig?.fontSize ?? 14}px`,
                             tabSize: `var(--tab-indent-size, 2)`,
@@ -2839,14 +2839,14 @@ export function MainWindow({
 
             <div className="flex items-center justify-between px-4 h-7 border-t border-paper-deep/20 bg-paper shrink-0">
               <div className="flex items-center gap-3">
-                <span className="text-[10px] text-ink-ghost font-mono tabular-nums">
+                <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                   {t("main.statusBar.lineNumber", {
                     count: lineCount,
                     defaultValue: "Ln {{count}}",
                   })}
                 </span>
-                <span className="text-[10px] text-ink-ghost/40">|</span>
-                <span className="text-[10px] text-ink-ghost font-mono">
+                <span className="text-[11px] text-ink-ghost/40">|</span>
+                <span className="text-[11px] text-ink-ghost font-mono">
                   {t("main.statusBar.format", { defaultValue: "Markdown + LaTeX" })}
                 </span>
               </div>
@@ -2856,18 +2856,18 @@ export function MainWindow({
                     <button
                       type="button"
                       onClick={() => void handleCleanUnusedImages()}
-                      className="text-[10px] text-ink-ghost hover:text-bamboo font-mono cursor-pointer transition-colors"
+                      className="text-[11px] text-ink-ghost hover:text-bamboo font-mono cursor-pointer transition-colors"
                     >
                       {t("main.images.cleanUnused", { defaultValue: "清理未使用图片" })}
                     </button>
-                    <span className="text-[10px] text-ink-ghost/40">|</span>
+                    <span className="text-[11px] text-ink-ghost/40">|</span>
                   </>
                 )}
-                <span className="text-[10px] text-ink-ghost font-mono">
+                <span className="text-[11px] text-ink-ghost font-mono">
                   {t("main.statusBar.encoding", { defaultValue: "UTF-8" })}
                 </span>
-                <span className="text-[10px] text-ink-ghost/40">|</span>
-                <span className="text-[10px] text-ink-ghost font-mono tabular-nums">
+                <span className="text-[11px] text-ink-ghost/40">|</span>
+                <span className="text-[11px] text-ink-ghost font-mono tabular-nums">
                   {t("main.statusBar.byteSize", { size: byteSize, defaultValue: "{{size}} KB" })}
                 </span>
               </div>

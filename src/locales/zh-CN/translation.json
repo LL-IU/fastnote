@@ -309,6 +309,13 @@
       "autoSync15m": "15 分钟",
       "autoSync30m": "30 分钟",
       "autoSync60m": "60 分钟"
+    },
+    "tabs": {
+      "appearance": "外观",
+      "editor": "编辑",
+      "window": "窗口磁贴",
+      "shortcuts": "快捷键",
+      "sync": "同步数据"
     }
   },
   "tile": {
